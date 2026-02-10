@@ -2,6 +2,16 @@
 
 {% block body %}
 <div class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
   <h1 class="text-center">Add Employee Details</h1>
   <form action="/" method="post">
     <div class="mb-3">
@@ -29,7 +39,7 @@
   </thead>
     {% for i in all_employees %}
     <tr>
-      <th scope="row">{{i.sno}}</th>
+      <th scope="row">{{loop.index}}</th>
       <td>{{i.name}}</td>
       <td>{{i.email}}</td>
       <td>
